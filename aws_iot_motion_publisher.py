@@ -22,6 +22,11 @@ TOPIC            = cfg["topic"]
 # GPIO uses physical pin numbers with BOARD mode
 GPIO.setmode(GPIO.BOARD)
 PIR_PIN = 8
+GPIO.setup(PIR_PIN, GPIO.IN, pull_up_down=GPIO.PUD_DOWN)
+
+LED_PIN = 3  # Optional: LED indicator pin
+GPIO.setup(LED_PIN, GPIO.OUT)
+GPIO.output(LED_PIN, GPIO.LOW)
 
 # ==============================
 # AWS IoT MQTT setup
@@ -69,7 +74,9 @@ def main():
 
     try:
         while True:
+            GPIO.output(LED_PIN, GPIO.LOW)
             if GPIO.input(PIR_PIN) == GPIO.HIGH:
+                GPIO.output(LED_PIN, GPIO.HIGH)
                 publish_motion()
             time.sleep(3)
     except KeyboardInterrupt:
