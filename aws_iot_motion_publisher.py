@@ -40,7 +40,7 @@ def publish_motion():
     payload = {
         "device_id": CLIENT_ID,
         "timestamp": now_iso(),
-        "motion_state": True
+        "motion_status": True
     }
     mqtt.publish(TOPIC, json.dumps(payload), 0)
 
