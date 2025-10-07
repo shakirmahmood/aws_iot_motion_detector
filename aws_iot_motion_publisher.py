@@ -43,6 +43,7 @@ def publish_motion():
         "motion_status": True
     }
     mqtt.publish(TOPIC, json.dumps(payload), 0)
+    print(f"Message Published to {TOPIC}: {payload}")
 
 def cleanup_and_exit():
     try:
@@ -66,7 +67,6 @@ def main():
 
     GPIO.setup(PIR_PIN, GPIO.IN, pull_up_down=GPIO.PUD_DOWN)
 
-    last_state = None
     try:
         while True:
             if GPIO.input(PIR_PIN) == GPIO.HIGH:
