@@ -1,0 +1,8 @@
+{
+  "aws_endpoint": "<YOUR_AWS_IOT_ENDPOINT>",
+  "root_ca_path": "<PATH_TO_ROOT_CA_FILE>",
+  "cert_path": "<PATH_TO_DEVICE_CERTIFICATE_FILE>",
+  "private_key_path": "<PATH_TO_PRIVATE_KEY_FILE>",
+  "client_id": "<YOUR_UNIQUE_CLIENT_ID>",
+  "topic": "<YOUR_MQTT_TOPIC>"
+}
