@@ -1,8 +1,8 @@
 {
-  "aws_endpoint": "<YOUR_AWS_IOT_ENDPOINT>",
-  "root_ca_path": "certs/<PATH_TO_ROOT_CA_FILE>",
-  "cert_path": "certs/<PATH_TO_DEVICE_CERTIFICATE_FILE>",
-  "private_key_path": "certs/<PATH_TO_PRIVATE_KEY_FILE>",
-  "client_id": "<YOUR_UNIQUE_CLIENT_ID>",
-  "topic": "<YOUR_MQTT_TOPIC>"
+  "aws_endpoint": "a3bltpq4s5pz55-ats.iot.us-east-2.amazonaws.com",
+  "root_ca_path": "certs/AmazonRootCA1.pem",
+  "cert_path": "certs/certificate.pem.crt",
+  "private_key_path": "certs/private.pem.key",
+  "client_id": "motion_publisher",
+  "topic": "test/testing"
 }
