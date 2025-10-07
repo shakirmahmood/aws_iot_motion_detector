@@ -36,11 +36,11 @@ mqtt.configureCredentials(ROOT_CA_PATH, PRIVATE_KEY_PATH, CERT_PATH)
 def now_iso():
     return datetime.now(timezone.utc).isoformat()
 
-def publish_motion(motion_state):
+def publish_motion():
     payload = {
         "device_id": CLIENT_ID,
         "timestamp": now_iso(),
-        "motion_state": motion_state
+        "motion_state": True
     }
     mqtt.publish(TOPIC, json.dumps(payload), 0)
 
@@ -69,11 +69,9 @@ def main():
     last_state = None
     try:
         while True:
-            motion_detected = GPIO.input(PIR_PIN) == GPIO.HIGH
-            if motion_detected != last_state:
-                publish_motion(motion_detected)
-                last_state = motion_detected
-            time.sleep(1)
+            if GPIO.input(PIR_PIN) == GPIO.HIGH:
+                publish_motion()
+            time.sleep(3)
     except KeyboardInterrupt:
         print("Exit requested by user.")
     finally:
