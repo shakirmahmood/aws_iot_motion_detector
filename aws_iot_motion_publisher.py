@@ -21,7 +21,7 @@ TOPIC            = cfg["topic"]
 
 # GPIO uses physical pin numbers with BOARD mode
 GPIO.setmode(GPIO.BOARD)
-PIR_PIN = 11
+PIR_PIN = 8
 
 # ==============================
 # AWS IoT MQTT setup
